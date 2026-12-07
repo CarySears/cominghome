@@ -219,6 +219,13 @@
     text-transform:uppercase;padding:5px 12px;border-radius:100px;
   }
   @media (max-width:680px){ .path-card.featured{transform:none;} }
+  .paths-wrap.single{justify-content:center;}
+  .paths-wrap.single .path-card{flex:0 1 480px;max-width:480px;}
+  .path-card .amount .was{
+    font-family:'Inter',sans-serif;font-weight:600;font-size:.95rem;
+    text-decoration:line-through;opacity:.72;margin-left:10px;vertical-align:middle;
+  }
+  .path-card.featured .amount .was{color:var(--shell);}
 
   /* ================= HOST (editorial pull-quote) ================= */
   .host-editorial{display:flex;gap:40px;align-items:center;flex-wrap:wrap;}
@@ -320,30 +327,6 @@
 
   #checkout-view main{padding:48px 0 80px;}
 
-  /* ---------- plan toggle ---------- */
-  #checkout-view .plan-toggle input{position:absolute;opacity:0;pointer-events:none;}
-  #checkout-view .tab-labels{display:flex;gap:16px;max-width:720px;margin:0 auto 40px;}
-  #checkout-view .tab-labels label{
-    flex:1;cursor:pointer;background:var(--paper);border:2px solid rgba(22,74,80,.14);
-    border-radius:18px;padding:20px 22px;transition:border-color .15s ease, background .15s ease;
-  }
-  #checkout-view .tab-labels label .t-name{
-    font-family:'Playfair Display',serif;font-weight:600;font-size:1.1rem;color:var(--sea);display:block;margin-bottom:4px;
-  }
-  #checkout-view .tab-labels label .t-price{font-family:'Inter',sans-serif;font-weight:700;color:var(--coral);font-size:.95rem;}
-  #checkout-view .tab-labels label .t-save{
-    font-family:'Inter',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
-    color:var(--paper);background:var(--coral);padding:2px 8px;border-radius:100px;margin-left:8px;
-  }
-  #checkout-view #plan-single:checked ~ .tab-labels label[for="plan-single"],
-  #checkout-view #plan-season:checked ~ .tab-labels label[for="plan-season"]{
-    border-color:var(--coral);background:var(--shell);
-  }
-
-  #checkout-view .panel{display:none;}
-  #checkout-view #plan-single:checked ~ .panel-single{display:block;}
-  #checkout-view #plan-season:checked ~ .panel-season{display:block;}
-
   #checkout-view .checkout-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:32px;align-items:start;}
 
   #checkout-view .summary-card{
@@ -358,6 +341,13 @@
   }
   #checkout-view .price-row .pr-label{font-family:'Inter',sans-serif;font-size:.95rem;}
   #checkout-view .price-row .pr-value{font-family:'Playfair Display',serif;font-weight:700;font-size:1.6rem;color:var(--coral);}
+  #checkout-view .price-was{
+    font-family:'Inter',sans-serif;font-weight:600;font-size:.85rem;
+    text-decoration:line-through;opacity:.55;margin-right:8px;
+  }
+  #checkout-view .price-note{
+    font-family:'Inter',sans-serif;font-size:.82rem;font-weight:600;color:var(--ochre);margin-top:10px;
+  }
 
   #checkout-view .includes-title{
     font-family:'Inter',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.08em;
@@ -419,7 +409,6 @@
 
   @media (max-width:860px){
     #checkout-view .checkout-grid{grid-template-columns:1fr;}
-    #checkout-view .tab-labels{flex-direction:column;}
     #checkout-view .faq-grid{grid-template-columns:1fr;}
   }
 </style>
@@ -453,11 +442,11 @@
       <div class="meta-chip">🌙 Monthly</div>
       <div class="meta-chip">⏱ 90 minutes</div>
       <div class="meta-chip">🕚 11:00 AM–12:30 PM ET</div>
-      <div class="meta-chip">📅 Nov 28 &amp; Dec 19</div>
+      <div class="meta-chip">📅 Dec 19</div>
     </div>
 
     <a class="cta-primary" href="#checkout" onclick="showCheckout();return false;">Reserve your spot</a>
-    <div class="cta-note">One remaining workshop is $47. November 28 and December 19 together are $80.</div>
+    <div class="cta-note">December 19 is $35, over 25% off the usual $47, for Anna's birthday month.</div>
   </div>
 </header>
 
@@ -500,37 +489,30 @@
 <section class="tide-section">
   <div class="wrap center">
     <div class="section-title">Join the cycle</div>
-    <p class="section-lede center">October 17 has concluded. Two gatherings remain, each from 11:00 AM to 12:30 PM ET. Come for one, or take both.</p>
+    <p class="section-lede center">October 17 and November 28 have concluded. December 19 remains, from 11:00 AM to 12:30 PM ET.</p>
 
     <div class="tide-row">
       <div class="tide-node is-past"><div class="moon">🌘</div><div class="month">October</div><div class="day">17</div><div class="status">Concluded</div></div>
-      <div class="tide-node"><div class="moon">🌗</div><div class="month">November</div><div class="day">28</div></div>
-      <div class="tide-node"><div class="moon">🌕</div><div class="month">December</div><div class="day">19</div></div>
+      <div class="tide-node is-past"><div class="moon">🌗</div><div class="month">November</div><div class="day">28</div><div class="status">Concluded</div></div>
+      <div class="tide-node"><div class="moon">🌕</div><div class="month">December</div><div class="day">19</div><div class="status">Open</div></div>
     </div>
-    <p class="section-lede center" style="margin-top:24px;">A single ticket is $47, good for either November 28 or December 19. Both remaining workshops are $80.</p>
+    <p class="section-lede center" style="margin-top:24px;">December 19 is $35, over 25% off the usual $47. December is Anna's birthday month, and this rate is her way of giving back.</p>
   </div>
 </section>
 
 <section id="pricing">
   <div class="wrap">
-    <div class="section-title center">Choose your rhythm</div>
-    <p class="section-lede center" style="margin:0 auto 20px;">Dip in for one remaining session, or take November and December together.</p>
+    <div class="section-title center">December 19</div>
+    <p class="section-lede center" style="margin:0 auto 20px;">One gathering remains, from 11:00 AM to 12:30 PM ET. December is Anna's birthday month, and she is offering it at over 25% off.</p>
 
-    <div class="paths-wrap">
-      <div class="path-card">
-        <div class="label path-label">Dip in</div>
-        <h3>Single Workshop</h3>
-        <div class="amount">$47</div>
-        <p class="desc">One 90-minute session. Good for either November 28 or December 19.</p>
-        <a class="cta-primary" href="#checkout-single" onclick="showCheckout('single');return false;">Reserve a single spot</a>
-      </div>
+    <div class="paths-wrap single">
       <div class="path-card featured">
-        <span class="badge">Save $14</span>
-        <div class="label path-label">Take both dates</div>
-        <h3>Both Workshops</h3>
-        <div class="amount">$80</div>
-        <p class="desc">November 28 and December 19. Two gatherings to reset and reconnect, $14 less than booking them one at a time.</p>
-        <a class="cta-primary" href="#checkout-season" onclick="showCheckout('season');return false;">Reserve both dates</a>
+        <span class="badge">Over 25% off</span>
+        <div class="label path-label">Birthday month</div>
+        <h3>December 19</h3>
+        <div class="amount">$35<span class="was">$47</span></div>
+        <p class="desc">One 90-minute session, 11:00 AM–12:30 PM ET. December is Anna's birthday month. She is grateful, and she wants to give this gathering back.</p>
+        <a class="cta-primary" href="#checkout" onclick="showCheckout();return false;">Reserve your spot</a>
       </div>
     </div>
   </div>
@@ -558,11 +540,11 @@
     <div class="section-title">Good to know</div>
     <details class="accordion-item" open>
       <summary>How often does this run?</summary>
-      <div class="a-body">Once a month, from 11:00 AM to 12:30 PM ET. October 17 has concluded. The remaining dates are November 28 and December 19.</div>
+      <div class="a-body">Once a month, from 11:00 AM to 12:30 PM ET. October 17 and November 28 have concluded. The remaining workshop is December 19.</div>
     </details>
     <details class="accordion-item">
-      <summary>Should I book one workshop or both?</summary>
-      <div class="a-body">A single workshop is $47 and is good for either November 28 or December 19. Both remaining workshops are $80, a savings of $14 over booking them one at a time.</div>
+      <summary>Why is December 19 $35?</summary>
+      <div class="a-body">December is Anna's birthday month. She is grateful and wants to give back, so December 19 is $35, over 25% off the usual $47.</div>
     </details>
     <details class="accordion-item">
       <summary>What will we actually do?</summary>
@@ -583,7 +565,7 @@
   </div>
   <div class="wrap final-content">
     <h2>Come back to yourself.</h2>
-    <p>One session a month (11:00 AM–12:30 PM ET) to step out of the noise and reconnect with your own rhythm.</p>
+    <p>December 19, 11:00 AM–12:30 PM ET, is $35. Step out of the noise and reconnect with your own rhythm.</p>
     <a class="cta-primary" href="#checkout" onclick="showCheckout();return false;">Reserve your spot</a>
   </div>
 </section>
@@ -610,42 +592,27 @@
 <header class="hero">
   <div class="wrap">
     <div class="label kicker">You're one step away</div>
-    <h1>Choose your rhythm, and complete your enrollment.</h1>
-    <p>October 17 has concluded. Choose one remaining workshop for $47, or both November 28 and December 19 for $80.</p>
+    <h1>December 19 is open. Complete your enrollment.</h1>
+    <p>December is Anna's birthday month. This workshop is $35, over 25% off the usual $47.</p>
   </div>
 </header>
 
 <main>
-  <div class="wrap plan-toggle">
-    <input type="radio" name="plan" id="plan-single" checked>
-    <input type="radio" name="plan" id="plan-season">
-
-    <div class="tab-labels">
-      <label for="plan-single">
-        <span class="t-name">Single Workshop</span>
-        <span class="t-price">$47</span>
-      </label>
-      <label for="plan-season">
-        <span class="t-name">Both Workshops</span>
-        <span class="t-price">$80</span><span class="t-save">Save $14</span>
-      </label>
-    </div>
-
-    <div class="panel panel-single">
+  <div class="wrap">
       <div class="checkout-grid">
         <div class="summary-card">
-          <h2>Single Workshop</h2>
-          <div class="summary-sub">One 90-minute Reset &amp; Reconnect session with Anna Brooke, good for either remaining date below</div>
+          <h2>December 19</h2>
+          <div class="summary-sub">One 90-minute Reset &amp; Reconnect session with Anna Brooke</div>
 
           <div class="price-row">
             <span class="pr-label">Total</span>
-            <span class="pr-value">$47.00</span>
+            <span class="pr-value"><span class="price-was">$47</span>$35.00</span>
           </div>
+          <p class="price-note">Over 25% off. December is her birthday month, and she wants to give back.</p>
 
           <div class="dates-mini">
-            <span class="date-chip">Nov 28</span>
             <span class="date-chip">Dec 19</span>
-            <p class="workshop-time">Each date: 11:00 AM–12:30 PM ET</p>
+            <p class="workshop-time">11:00 AM–12:30 PM ET</p>
           </div>
 
           <div class="includes-title">What's included</div>
@@ -661,7 +628,7 @@
         <div class="form-card">
           <div class="form-card-header">
             <h2>Enroll now</h2>
-            <p>Reserve your spot for one workshop.</p>
+            <p>Reserve December 19 at the birthday-month rate of $35.</p>
           </div>
           <div class="form-embed-wrap">
             <iframe
@@ -687,67 +654,6 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="panel panel-season">
-      <div class="checkout-grid">
-        <div class="summary-card">
-          <h2>Both Workshops</h2>
-          <div class="summary-sub">November 28 and December 19 with Anna Brooke</div>
-
-          <div class="price-row">
-            <span class="pr-label">Total</span>
-            <span class="pr-value">$80.00</span>
-          </div>
-          <p style="font-family:'Inter',sans-serif;font-size:.82rem;color:var(--ochre);font-weight:600;margin-top:10px;">Save $14 versus booking individually</p>
-
-          <div class="dates-mini">
-            <span class="date-chip">Nov 28</span>
-            <span class="date-chip">Dec 19</span>
-            <p class="workshop-time">Each date: 11:00 AM–12:30 PM ET</p>
-          </div>
-
-          <div class="includes-title">What's included</div>
-          <ul class="includes-list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Both remaining 90-minute workshops</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> A different custom blend each month</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Breathwork, meditation, self-exploration, and creative practice</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> $14 in savings over single-session pricing</li>
-          </ul>
-
-          <div class="mini-quote">&ldquo;A monthly ritual of resetting and reconnecting with your true self.&rdquo;</div>
-        </div>
-
-        <div class="form-card">
-          <div class="form-card-header">
-            <h2>Enroll now</h2>
-            <p>Reserve your spot for both remaining workshops.</p>
-          </div>
-          <div class="form-embed-wrap">
-            <iframe
-                src="https://links.annabrookehealing.com/widget/form/WEHA94UPyxhAvBRtk1ha"
-                style="width:100%;height:100%;border:none;border-radius:3px"
-                id="inline-WEHA94UPyxhAvBRtk1ha"
-                data-layout="{'id':'INLINE'}"
-                data-trigger-type="alwaysShow"
-                data-trigger-value=""
-                data-activation-type="alwaysActivated"
-                data-activation-value=""
-                data-deactivation-type="neverDeactivate"
-                data-deactivation-value=""
-                data-form-name="3-workshop season Enroll  "
-                data-height="893"
-                data-layout-iframe-id="inline-WEHA94UPyxhAvBRtk1ha"
-                data-form-id="WEHA94UPyxhAvBRtk1ha"
-                data-cookie-consent="true"
-                data-cookie-consent-provider="auto"
-                title="Both workshops enrollment"
-            >
-            </iframe>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <div class="reassure-strip">
       <div class="reassure-item">
@@ -768,12 +674,12 @@
       <h2>Quick questions before you enroll</h2>
       <div class="faq-grid">
         <div class="faq-item">
-          <h3>Which option is right for me?</h3>
-          <p>If you want to try it once, book a single workshop for $47. Both remaining dates together are $80, a savings of $14.</p>
+          <h3>Why is it $35?</h3>
+          <p>December is Anna's birthday month. She is grateful and wants to give back, so December 19 is $35, over 25% off the usual $47.</p>
         </div>
         <div class="faq-item">
-          <h3>What are the dates?</h3>
-          <p>October 17 has concluded. The remaining workshops are November 28 and December 19, each from 11:00 AM to 12:30 PM ET. One is $47. Both are $80.</p>
+          <h3>What is the date?</h3>
+          <p>December 19, from 11:00 AM to 12:30 PM ET. October 17 and November 28 have concluded.</p>
         </div>
         <div class="faq-item">
           <h3>What will we actually do?</h3>
@@ -795,40 +701,35 @@
 
 <script src="https://links.annabrookehealing.com/js/form_embed.js"></script>
 <script>
-  // Single-file view switcher: toggles between the landing view and the
-  // checkout view with no page reload, and deep-links via the URL hash
-  // so a direct link to #checkout-season still opens the right tab.
-  function showCheckout(plan){
+  // Toggles between the landing view and the December 19 checkout.
+  // Older hashes such as #checkout-season still open this checkout.
+  function showCheckout(){
     document.getElementById('landing-view').style.display = 'none';
     document.getElementById('checkout-view').style.display = 'block';
-    if (plan === 'season') {
-      document.getElementById('plan-season').checked = true;
-    } else if (plan === 'single') {
-      document.getElementById('plan-single').checked = true;
-    }
     window.scrollTo(0, 0);
-    history.pushState(null, '', plan ? ('#checkout-' + plan) : '#checkout');
+    if (window.location.hash !== '#checkout') {
+      var alreadyCheckout = window.location.hash.indexOf('checkout') !== -1;
+      history[alreadyCheckout ? 'replaceState' : 'pushState'](null, '', '#checkout');
+    }
   }
-  function showLanding(){
+  function showLanding(fromHistory){
     document.getElementById('checkout-view').style.display = 'none';
     document.getElementById('landing-view').style.display = 'block';
     window.scrollTo(0, 0);
-    history.pushState(null, '', '#');
+    if (!fromHistory && window.location.hash !== '#' && window.location.hash !== '') {
+      history.pushState(null, '', '#');
+    }
   }
   (function(){
-    var h = window.location.hash;
-    if (h.indexOf('checkout') !== -1) {
-      var plan = h.indexOf('season') !== -1 ? 'season' : (h.indexOf('single') !== -1 ? 'single' : null);
-      showCheckout(plan);
+    if (window.location.hash.indexOf('checkout') !== -1) {
+      showCheckout();
     }
   })();
   window.addEventListener('popstate', function(){
-    var h = window.location.hash;
-    if (h.indexOf('checkout') !== -1) {
-      var plan = h.indexOf('season') !== -1 ? 'season' : (h.indexOf('single') !== -1 ? 'single' : null);
-      showCheckout(plan);
+    if (window.location.hash.indexOf('checkout') !== -1) {
+      showCheckout();
     } else {
-      showLanding();
+      showLanding(true);
     }
   });
 </script>
